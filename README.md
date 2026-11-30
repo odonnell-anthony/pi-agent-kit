@@ -21,7 +21,7 @@ declares what the sandbox needs:
 
 The image starts from `docker.io/sbx/shell-image:latest`, pinned to its
 multi-arch digest
-`sha256:f449ceecdd5915be99f5f6f1543df2df2ee3cd883a3b607816966e73259f3ffb`.
+`sha256:4d21514e8987b7ed0126608c5ed43397fe4b23bf8a3b6e80d0574e4a4cce9907`.
 That image provides Ubuntu 26.04, Node 22.22.1, git, `rg`, `jq`, `gh`,
 python3, and the `agent` user with uid 1000. The kit adds `fd` and installs
 `@earendil-works/pi-coding-agent` under `/usr/local/share/npm-global`. `pi` is
@@ -63,7 +63,7 @@ enables signature verification, and changes nothing about the sandbox.
 | Source | Reference | Requirement |
 | --- | --- | --- |
 | Local directory | `./pi-agent` | None beyond the build requirements |
-| GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.5.1` | The publisher must be in `kit.allowedSources` |
+| GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.6.0` | The publisher must be in `kit.allowedSources` |
 | Published image | `docker.io/odonnellanthony/pi-agent@sha256:4b2f78f355639248d7ed60bd4cb6986d0878a1828f799509114bd5b3053c2be4` | Optional. See [Publishing an image](#publishing-an-image-optional) |
 
 That digest is 1.5.1. A release publishes its image after the tag is pushed, so
@@ -83,7 +83,7 @@ so arguments are targeted as `pi-agent-kit.model`, while the published image
 uses `pi-agent.model`.
 
 ```console
-sbx run --name pi-kit "git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.5.1"
+sbx run --name pi-kit "git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.6.0"
 ```
 
 Run a prompt with stdin closed:
@@ -152,7 +152,7 @@ The kit takes three arguments.
 | --- | --- | --- |
 | `model` | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter model ID |
 | `thinking` | `high` | `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
-| `version` | `1.6.0` | Pi release, applied as a build argument |
+| `version` | `1.7.0` | Pi release, applied as a build argument |
 
 Pass them with `--kit-arg name=value`, or `--kit-arg kit.name=value` when several
 kits are composed. Arguments are fixed at creation. Create a new named sandbox
@@ -459,7 +459,7 @@ signing secret is used for signing: the OIDC token comes from the runner.
 Republish an existing tag by dispatching the workflow at that tag:
 
 ```console
-gh workflow run publish.yml --ref v1.5.1
+gh workflow run publish.yml --ref v1.6.0
 ```
 
 Signing is keyless, and the certificate identity is the workflow file at the
@@ -501,8 +501,9 @@ release can read an empty index. Retry before treating an image as unsigned.
 
 ## Notes
 
-- `PI_SKIP_VERSION_CHECK=1` and `PI_TELEMETRY=0` are set in the image. The
-  version check would otherwise fail when the network policy blocks it.
+- `PI_SKIP_VERSION_CHECK=1` is set in the image. The version check would
+  otherwise fail when the network policy blocks it. Pi 1.7.0 removed `PI_TELEMETRY`
+  and its install telemetry, so the image no longer sets it.
 - `/etc/gitconfig` supplies a credential helper that returns the `GH_TOKEN`
   sentinel for `https://github.com`. The proxy replaces the header with a real
   `Authorization: Bearer`. SSH uses the forwarded host agent, so the GitHub
