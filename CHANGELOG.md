@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.6.0
+
+- Move Pi from 1.6.1 to 1.7.0. The release removes install telemetry: the
+  `/api/report-install` call, the `enableInstallTelemetry` setting, and
+  `PI_TELEMETRY` are gone, so the image no longer sets that variable. The kit
+  sets only `defaultProvider`, `defaultModel`, `defaultThinkingLevel`, and
+  `theme`, none of which changed, and its default model
+  `deepseek/deepseek-v4.1-flash-1017` is still in the catalog. The release also
+  adds terminal session resume over OSC 7577, image generation in codemode,
+  `--agent-dir` as the command-line form of `PI_CODING_AGENT_DIR`, and GitHub
+  Copilot prompt-cache retention across thinking-level and tool changes. The
+  session verbs the descriptor declares (`-p`, `--continue`, `--session`,
+  `--resume`) are unchanged.
+- Move the base image pin to the 2026-11-30 index digest. `docker-compose-plugin`
+  5.8.0-1ubuntu.26.04 to 5.8.1-1ubuntu.26.04 is the only change in the 618
+  installed packages. Ubuntu 26.04.1, Node 22.22.1, npm 9.2.0, `gh` 2.106.0, git
+  2.53.0, `rg` 15.1.0, `jq` 1.8.1, python3 3.14.4, `tzdata` 2026f, and the
+  agent user with uid 1000 report the same versions as the previous pin. Pi
+  1.7.0 needs Node 22.19.0 or later, which this image meets.
+- The kit version is now 1.6.0: the minor bump covers the Pi release. The
+  arguments, capabilities, network policy, secrets, and session verbs are
+  unchanged.
+- Publish 1.6.0 to Docker Hub from the tag workflow, so the published image,
+  its keyless signature, and the recorded digest match this source.
+
 ## 1.5.1
 
 - Move the base image pin to the 2026-11-27 index digest. This is a nightly
