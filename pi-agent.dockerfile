@@ -1,8 +1,8 @@
 # Pinned to the multi-arch index digest of sbx/shell-image:latest for
 # reproducibility. Update deliberately when moving to a new base image.
-FROM docker.io/sbx/shell-image:latest@sha256:f449ceecdd5915be99f5f6f1543df2df2ee3cd883a3b607816966e73259f3ffb
+FROM docker.io/sbx/shell-image:latest@sha256:4d21514e8987b7ed0126608c5ed43397fe4b23bf8a3b6e80d0574e4a4cce9907
 
-ARG PI_VERSION=1.6.1
+ARG PI_VERSION=1.7.0
 
 USER root
 
@@ -43,7 +43,6 @@ RUN npm install -g "@earendil-works/pi-coding-agent@${PI_VERSION}" \
     && test "$(pi --version)" = "${PI_VERSION}"
 
 ENV PI_SKIP_VERSION_CHECK=1 \
-    PI_TELEMETRY=0 \
     GH_PAGER=cat \
     TERM=xterm-256color
 
