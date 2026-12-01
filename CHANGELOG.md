@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.6.1
+
+- Move the base image pin to the 2026-12-01 index digest. This is a nightly
+  rebuild of the same base recipe. `rsync` 3.4.1+ds1-7ubuntu0.3 to
+  3.5.2+ds1-2ubuntu0.26.04.1, `ca-certificates` 20260816ubuntu0.26.04.2 to
+  20261130ubuntu0.26.04.1, `libexpat1` 2.7.4-1ubuntu0.3 to 2.7.4-1ubuntu0.4,
+  `libsqlite3-0` 3.46.1-9ubuntu0.4 to 3.46.1-9ubuntu0.5, and the `libsasl2` pair
+  (`libsasl2-2`, `libsasl2-modules-db`) 2.1.28+dfsg1-9ubuntu3 to
+  2.1.28+dfsg1-9ubuntu3.1 are the only changes in the 618 installed packages.
+  Ubuntu 26.04.1, Node 22.22.1, npm 9.2.0, `gh` 2.106.0, git 2.53.0, `rg`
+  15.1.0, `jq` 1.8.1, python3 3.14.4, `tzdata` 2026f, `docker-ce-cli` 29.10.1,
+  and the agent user with uid 1000 report the same versions as the previous pin.
+  Pi stays at 1.7.0, which is the current npm release.
+- The kit version is now 1.6.1: the patch bump covers a digest-only move, and
+  the arguments, capabilities, network policy, secrets, and session verbs are
+  unchanged.
+- Publish 1.6.1 to Docker Hub from the tag workflow, so the published image,
+  its keyless signature, and the recorded digest match this source.
+
 ## 1.6.0
 
 - Move Pi from 1.6.1 to 1.7.0. The release removes install telemetry: the
