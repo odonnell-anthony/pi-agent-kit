@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.6.2
+
+- Move the base image pin to the 2026-11-23 index digest. This is a nightly
+  rebuild of the same base recipe with security updates. `git` and `git-man`
+  1:2.53.0-1ubuntu1.1 to 1:2.53.0-1ubuntu1.2 fix CVE-2024-52005 (ANSI escape
+  sequence injection in sideband messages), CVE-2026-105437 (heap buffer
+  overflow during large merges), and CVE-2026-111760 (code execution when
+  cloning malicious repositories). `jq` and `libjq1` 1.8.1-4ubuntu2 to
+  1.8.1-4ubuntu2.1 fix CVE-2026-41256, CVE-2026-41257, CVE-2026-43895,
+  CVE-2026-43896, CVE-2026-44777, and CVE-2026-49839. These four packages are
+  the only version changes in the 618 installed packages. `git --version` still
+  reports 2.53.0 and `jq --version` still reports 1.8.1, because both moves are
+  package revisions. Ubuntu 26.04.1, Node 22.22.1, npm 9.2.0, `gh` 2.106.0,
+  `rg` 15.1.0, python3 3.14.4, `tzdata` 2026f, and the agent user with uid 1000
+  report the same versions as the previous pin. The only other files that
+  differ are the apt lists and logs, `dpkg` status, the image build serial
+  (20261105.1 to 20261123), and the java keystore entry timestamps;
+  `ca-certificates` is unchanged and `ca-certificates.crt` is byte-identical.
+  Pi stays at 1.7.0, which is the current npm release.
+- The kit version is now 1.6.2: the patch bump covers a digest-only move, and
+  the arguments, capabilities, network policy, secrets, and session verbs are
+  unchanged.
+- Publish 1.6.2 to Docker Hub from the tag workflow, so the published image,
+  its keyless signature, and the recorded digest match this source.
+
 ## 1.6.1
 
 - Move the base image pin to the 2026-12-01 index digest. This is a nightly
