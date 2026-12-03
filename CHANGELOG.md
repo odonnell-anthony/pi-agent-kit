@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.6.3
+
+- Move the base image pin from the 2026-12-02 index digest to the 2026-12-03
+  index digest. This is a nightly rebuild of the same base recipe with security
+  updates. `util-linux` 2.41.3-3ubuntu2.2 to 2.41.3-3ubuntu2.4, which carries
+  `bsdextrautils`, `bsdutils`, `libblkid1`, `libmount1`, `libsmartcols1`,
+  `libuuid1`, `login`, `mount`, and `util-linux`, fixes CVE-2026-76642 (mount
+  skips post-mount hooks after a failed helper) and CVE-2026-78408 (privilege
+  escalation through a leaked `cgroup.procs` descriptor in `nsenter`).
+  `openssl` 3.5.5-1ubuntu3.7 to 3.5.5-1ubuntu3.8, which carries `libssl3t64`,
+  `libssl-dev`, `openssl`, and `openssl-provider-legacy`, fixes CVE-2026-88823
+  (authentication bypass on zero-length updates) and eight denial-of-service
+  issues: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482,
+  CVE-2026-84786, CVE-2026-95691, CVE-2026-124709, and CVE-2026-95692.
+  `libnghttp2-14` 1.68.0-2ubuntu0.2 to 1.68.0-2ubuntu0.3 corrects the
+  CVE-2026-58055 patch, which stalled `nghttpx` CONNECT tunnels (LP: #2175561).
+  These three source packages are the only version changes in the 618 installed
+  packages. `git --version` still reports 2.53.0, `jq --version` still reports
+  1.8.1, and `openssl version` still reports 3.5.5, because each move is a
+  package revision. Ubuntu 26.04.1, Node 22.22.1, npm 9.2.0, `gh` 2.106.0, `rg`
+  15.1.0, python3 3.14.4, `tzdata` 2026f, `docker-ce-cli` 29.10.1, and the agent
+  user with uid 1000 report the same versions as the previous pin. The Ubuntu
+  cloud build serial is unchanged at 20261123, so the base layers are the same
+  and the package moves arrive through the build's own apt layer. The only
+  other files that differ are the apt lists, the `dpkg` status, the apt, dpkg
+  and alternatives logs, the file modification times the rebuild touches, and
+  the java keystore entry timestamps; the 112 certificates in
+  `/etc/ssl/certs/java/cacerts` are identical by fingerprint,
+  `ca-certificates.crt` and `/etc/ssl/openssl.cnf` are byte-identical, and
+  `ca-certificates` is unchanged at 20261130ubuntu0.26.04.1. No path is added
+  or removed. Pi stays at 1.7.0, which is the current npm release.
+- The kit version is now 1.6.3: the patch bump covers a digest-only move, and
+  the arguments, capabilities, network policy, secrets, and session verbs are
+  unchanged.
+- Publish 1.6.3 to Docker Hub from the tag workflow, so the published image,
+  its keyless signature, and the recorded digest match this source.
+
 ## 1.6.2
 
 - Move the base image pin to the 2026-11-23 index digest. This is a nightly
