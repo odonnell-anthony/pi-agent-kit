@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.7.0
+
+- Move the base image pin from the 2026-12-03 index digest to the 2026-12-04
+  index digest. This is a nightly rebuild of the same base recipe. `perl`,
+  `perl-base`, `perl-modules-5.40`, and `libperl5.40` 5.40.1-7ubuntu0.4 to
+  5.40.1-7ubuntu0.5 fix CVE-2026-48959 (CPU exhaustion in `IO::Uncompress::Unzip`
+  `fastForward`), CVE-2026-48961 (a crash in the `zipdetails` command),
+  CVE-2026-48962 (arbitrary code execution in `File::GlobMapper`), CVE-2026-7017
+  (`HTTP::Tiny` leaking `Authorization`, `Cookie`, and `Proxy-Authorization` on
+  cross-origin redirects), and CVE-2026-9538 (memory exhaustion in
+  `Archive::Tar` entry size handling). `gh` 2.106.0 to 2.106.1 reports
+  credential storage failures during token refresh instead of losing them,
+  warns when an expiring token cannot be refreshed, and adds WordPress Studio
+  support to `gh skill`. These five packages are the only version changes in the
+  618 installed packages. `git --version` still reports 2.53.0, `jq --version`
+  still reports 1.8.1, and `rg` 15.1.0, python3 3.14.4, `tzdata` 2026f, Node
+  22.22.1, npm 9.2.0, and the agent user with uid 1000 report the same versions
+  as the previous pin, as does Ubuntu 26.04.1. No path is added or removed across
+  the 66,646 files in the image. `ca-certificates.crt` and
+  `/etc/ssl/openssl.cnf` are byte-identical, `ca-certificates` is unchanged, and
+  the 112 certificates in `/etc/ssl/certs/java/cacerts` are identical by
+  fingerprint, so the keystore differs only in entry timestamps. The
+  `org.opencontainers.image.created` label still carries the 2026-11-23 base
+  build, and the rebuild adds its own apt log entry dated 2026-12-04 on top of
+  the unchanged 2026-11-23 entries.
+- Move Pi from 1.7.0 to 1.8.0. Pi speaks MCP `2026-07-28`, the stateless
+  revision, so a sandbox can reach MCP servers that reject `initialize`, and
+  `mcp.json` accepts a `$schema` key for editor completion. `/model` lists
+  unloaded llama.cpp models from the Hugging Face cache, codemode image
+  generation accepts OpenRouter image models served only on `POST /images`, and
+  extensions can record usage with `pi.appendUsage()`. Two dependency moves in
+  Pi carry security fixes: `cross-spawn` 7.1.2 for GHSA-ghv9-86vm-4v8m (command
+  injection when spawning batch files through `cmd.exe` on Windows) and
+  `minimatch` 11.0.9 for GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, and
+  GHSA-c859-jr93-m5j4 (slow compiling of long wildcard patterns, and memory
+  growth from the pattern cache). The breaking changes are in the extension API
+  and in the OpenRouter image API name, where `openrouter-images` for
+  chat-completions models is now `openrouter-chat-images` and models saved by
+  1.7.0 are migrated on load, so a session that uses the kit as documented is
+  unaffected. Pi still needs Node 22.19.0 or later, and the base image provides
+  22.22.1.
+- The kit version is now 1.7.0: the minor bump covers a Pi release on top of the
+  digest move. The capabilities, network policy, secrets, arguments, and session
+  verbs are unchanged, and the MCP hook still writes the same `mcp.json` shape,
+  which 1.8.0 reads: the smoke test reports the gateway connected with 5 tools.
+- Publish 1.7.0 to Docker Hub from the tag workflow, so the published image, its
+  keyless signature, and the recorded digest match this source.
+
 ## 1.6.3
 
 - Move the base image pin from the 2026-12-02 index digest to the 2026-12-03
