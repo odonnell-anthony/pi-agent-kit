@@ -2,7 +2,7 @@
 # reproducibility. Update deliberately when moving to a new base image.
 FROM docker.io/sbx/shell-image:latest@sha256:72d57437e857aab8e6ca867a2af36b2de03d3bfee28e5e582809d1c5a5e59c13
 
-ARG PI_VERSION=1.7.0
+ARG PI_VERSION=1.8.0
 
 USER root
 
