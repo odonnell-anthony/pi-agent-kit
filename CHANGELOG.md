@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.7.1
+
+- Move the base image pin from the 2026-12-04 index digest to the 2026-12-07
+  index digest. This is a nightly rebuild of the same base recipe. One package
+  moves: `linux-libc-dev` 7.0.0-44.44 to 7.0.0-48.48, which carries kernel UAPI
+  headers and no runtime code. Its changelog adds 7.0.0-46.46, with
+  CVE-2026-99312 (a KVM guest can reset the MMU context when emulating INIT,
+  and a triple fault when L1 clears `EFER.SVME`), and 7.0.0-48.48, with the
+  SAUCE fixes for x86 FPU state restore and XFD MSR updates at the KVM
+  boundary, arm64 `vgic-its` preemption and PINTID bounds, an x86 MMU TLB flush
+  when a huge SPTE splits, and `mm/filemap` stopping fault-around when the walk
+  steps back. `usr/include/linux/iommufd.h` changes one comment block and no
+  declaration, and no path is added or removed across the 66,649 entries in
+  the image. Headers are not loaded at runtime, so the sandbox is unaffected:
+  the other 617 packages report the same version as the previous pin, as do
+  Node 22.22.1, npm 9.2.0, `gh` 2.106.1, git 2.53.0, `rg` 15.1.0, jq 1.8.1,
+  python3 3.14.4, Ubuntu 26.04.1, and the `agent` user with uid 1000.
+  `ca-certificates.crt` and `/etc/ssl/openssl.cnf` are byte-identical, and the
+  112 certificates in `/etc/ssl/certs/java/cacerts` are identical by
+  fingerprint, so the keystore differs only in entry timestamps. The rest is
+  build residue: the apt lists, the apt, dpkg, and alternatives logs,
+  `ldconfig`'s `aux-cache`, `/etc/hostname`, `/etc/hosts`, and the last-change
+  day on the `agent` line in `/etc/shadow`. The
+  `org.opencontainers.image.created` label still carries the 2026-11-23 Ubuntu
+  base build.
+- Pi stays at 1.8.0, which is the current npm release. The capabilities,
+  network policy, secrets, arguments, and session verbs are unchanged.
+- The kit version is now 1.7.1: the patch bump covers a digest-only move, with
+  no Pi release and no capability change.
+- Publish 1.7.1 to Docker Hub from the tag workflow, so the published image, its
+  keyless signature, and the recorded digest match this source.
+
 ## 1.7.0
 
 - Move the base image pin from the 2026-12-03 index digest to the 2026-12-04
