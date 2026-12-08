@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.7.2
+
+- Move the base image pin from the 2026-12-07 index digest to the 2026-12-08
+  index digest. This is a nightly rebuild of the same base recipe with security
+  updates. `libexpat1` 2.7.4-1ubuntu0.4 to 2.7.4-1ubuntu0.5 fixes CVE-2026-141595
+  (denial of service from valueless default attribute declarations, where every
+  tag scanned the declaration list) and CVE-2026-141596 (parser state confusion
+  when a document suspends inside an entity-based CDATA section), both in
+  `expat/lib/xmlparse.c`. `libicu78` 78.2-2ubuntu1 to 78.2-2ubuntu1.1 fixes a
+  heap buffer overflow in `genrb`, where `bundle_addKeyBytes()` did not grow the
+  key buffer for a long key; that is a build-time tool, and no CVE number is
+  assigned. These two packages are the only version changes in the 618
+  installed packages. `git --version` still reports 2.53.0, `jq --version` still
+  reports 1.8.1, and Node 22.22.1, npm 9.2.0, `gh` 2.106.1, `rg` 15.1.0,
+  python3 3.14.4, Ubuntu 26.04.1, and the `agent` user with uid 1000 report the
+  same versions as the previous pin, because both moves are package revisions.
+  No path is added or removed: the sorted file list has the same 57,067 entries
+  and the same checksum. `ca-certificates.crt` and `/etc/ssl/openssl.cnf` are
+  byte-identical, and the 112 certificates in `/etc/ssl/certs/java/cacerts` are
+  identical by count, so the keystore differs only in entry timestamps. The rest
+  is build residue: the apt lists, the apt, dpkg, and alternatives logs,
+  `ldconfig`'s `aux-cache`, `/etc/hostname`, `/etc/hosts`, and the last-change
+  day on the `agent` line in `/etc/shadow` (20794 to 20795). The
+  `org.opencontainers.image.created` label still carries the 2026-11-23 Ubuntu
+  base build.
+- Pi stays at 1.8.0, which is the current npm release. The capabilities,
+  network policy, secrets, arguments, and session verbs are unchanged.
+- The kit version is now 1.7.2: the patch bump covers a digest-only move, with
+  no Pi release and no capability change.
+- Publish 1.7.2 to Docker Hub from the tag workflow, so the published image, its
+  keyless signature, and the recorded digest match this source.
+
 ## 1.7.1
 
 - Move the base image pin from the 2026-12-04 index digest to the 2026-12-07
