@@ -1,5 +1,62 @@
 # Changelog
 
+## 1.8.0
+
+- Move the base image pin from the 2026-12-08 index digest to the 2026-12-10
+  index digest. This is a nightly rebuild of the same base recipe. Six packages
+  change version. `libc-bin`, `libc-dev-bin`, `libc-gconv-modules-extra`,
+  `libc6`, and `libc6-dev` move from glibc 2.43-2ubuntu2.7 to 2.43-2ubuntu2.8,
+  which fixes CVE-2026-100290 (double free in `regcomp` and `regexec` after an
+  allocation failure), CVE-2026-115819 (a one-byte overflow from the double null
+  terminator in wide `scanf` `%s` and `%[` conversion), CVE-2026-121758
+  (ISO-2022-CN-EXT decoder reading past its input), CVE-2026-124024 (IBM1390
+  and IBM1399 encoders reading past their input bounds), CVE-2026-126765
+  (double free in `glob` after an allocation failure), and CVE-2026-136270
+  (privilege escalation in AT_SECURE programs that set `OUTPUT_CHARSET`). The
+  same build fixes a segfault in the 8-bit generic iconv modules such as
+  IBM1047 on s390x (LP: #2176181). `libpopt0` moves from 1.19+dfsg-2build1 to
+  1.19+dfsg-2ubuntu0.26.04.1, which fixes CVE-2026-18739 (off-by-one in
+  `poptStuffArgs` that overflows the option stack when args are stuffed
+  repeatedly), CVE-2026-18743 (bad `realloc` logic in
+  `poptConfigFileToString` that overflows the heap buffer), and CVE-2026-18839
+  (integer underflow in help default values and indent length). These six
+  packages are the only version changes in the 618 installed packages. Node
+  22.22.1, npm 9.2.0, `gh` 2.106.1, git 2.53.0, `rg` 15.1.0, jq 1.8.1,
+  python3 3.14.4, Ubuntu 26.04.1, the `agent` user with uid 1000, and the npm
+  prefix `/usr/local/share/npm-global` report the same as the previous pin. No
+  path is added or removed: the sorted file list has the same 66,652 entries and
+  the same checksum. `ca-certificates.crt` and `/etc/ssl/openssl.cnf` are
+  byte-identical, and the Java keystore in `/etc/ssl/certs/java/cacerts` holds
+  the same 112 certificates. The rest is build residue: the apt lists, the apt,
+  dpkg, and alternatives logs, `ldconfig`'s `aux-cache`, `/etc/hostname`,
+  `/etc/hosts`, and the last-change day on the `agent` line in `/etc/shadow`
+  (20795 to 20797). The `org.opencontainers.image.created` label still carries
+  the 2026-11-23 Ubuntu base build.
+- Move Pi from 1.8.0 to 1.9.0, the current npm release, published 2026-12-09.
+  1.9.0 adds Google AI Ultra plan sign-in (`/login google-ai-ultra`), a codemode
+  `api()` lookup with a shorter `codemode` description, and ranked and labelled
+  models in `/model` and `--list-models`. It fixes codemode
+  `searchTools(query, { namespace })` ranking, requests failing on an MCP tool
+  parameter name that providers reject, the MCP OAuth callback server throwing
+  on a target that is not a URL, stdio MCP wrapper processes outliving their
+  server, llama.cpp models missing when the server is set only through
+  `LLAMA_BASE_URL`, and an invalid `keybindings.json` being ignored without a
+  message. `codemode.inlineBudget` now defaults to 0 (was 3000), so with the
+  codemode tool active a script's tool declarations are no longer inlined in
+  the prompt. The release has no breaking changes. Its Node engine floor is
+  22.19.0, which the base image's 22.22.1 satisfies. The settings keys the
+  install hook writes (`defaultProvider`, `defaultModel`,
+  `defaultThinkingLevel`, `theme`), the `mcp.json` shape it seeds, and the
+  `-p`, `--continue`, `--session`, and `--resume` verbs are unchanged, so the
+  kit's capabilities, network policy, secrets, arguments, and session verbs stay
+  as they are. Google AI Ultra sign-in is not part of the kit's OpenRouter path
+  and the kit's network policy gains no Google hosts for it: a sandbox that uses
+  it must allow those hosts in the host policy.
+- The kit version is now 1.8.0: the minor bump covers a Pi release and a base
+  digest move, with no capability change.
+- Publish 1.8.0 to Docker Hub from the tag workflow, so the published image, its
+  keyless signature, and the recorded digest match this source.
+
 ## 1.7.2
 
 - Move the base image pin from the 2026-12-07 index digest to the 2026-12-08
