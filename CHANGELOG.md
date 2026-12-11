@@ -1,5 +1,68 @@
 # Changelog
 
+## 1.9.0
+
+- Move the base image pin from the 2026-12-10 index digest to the 2026-12-11
+  index digest. This is a nightly rebuild of the same base recipe with security
+  updates. Twelve packages change version in the 618 installed packages. The
+  GNU Privacy Guard suite (`dirmngr`, `gnupg`, `gpg`, `gpg-agent`, `gpgconf`,
+  `gpgsm`) moves from 2.4.8-4ubuntu3.1 to 2.4.8-4ubuntu3.2, which fixes
+  `gpg --verify` exiting non-zero with "no valid OpenPGP data found" on armored
+  signatures that have neither a CRC24 checksum nor base64 padding, although the
+  signature verifies (LP: #2173093). `jq` and `libjq1` move from
+  1.8.1-4ubuntu2.1 to 1.8.1-4ubuntu2.2, which fixes CVE-2025-9403 (reachable
+  assertion on NaN in the expected value assertion), CVE-2026-40612
+  (uncontrolled recursion in the containment check), CVE-2026-43894 (integer
+  overflow on overlong numeric literals), CVE-2026-47770 (uncontrolled recursion
+  in `jv_equal` and `jv_cmp`), and CVE-2026-54679 (integer overflow in the
+  string append length bound). `patch` moves from 2.8-2build1 to
+  2.8-2ubuntu0.26.04.1, which fixes CVE-2026-56288 (null pointer dereference on
+  bad hunks in `src/pch.c`) and CVE-2026-56289 (infinite loop on null ranges in
+  `src/patch.c`). `libldap-common` and `libldap2` move from
+  2.6.10+dfsg-1ubuntu5 to 2.6.13+dfsg-0ubuntu0.26.04.1, an upstream jump that
+  fixes a heap buffer overflow in `parse_whsp` (ITS#10430) and a possible null
+  dereference in `ber_bvreplace_x` (ITS#10438), among other LDIF and slapd
+  fixes. `docker-ce-cli` moves from 5:29.10.1-1 to 5:29.10.2-1: 29.10.2 enables
+  hybrid post-quantum TLS key exchange by default in CLI connections, updates
+  Go to 1.27.5, `golang.org/x/crypto` to 0.59.0 (CVE-2024-7594),
+  `golang.org/x/net` to 0.64.0 (CVE-2026-97044, CVE-2026-97047), and gRPC to
+  1.85.1, and fixes Windows junction handling (CVE-2026-115540). Node 22.22.1,
+  npm 9.2.0, `gh` 2.106.1, git 2.53.0, `rg` 15.1.0, `jq --version` 1.8.1,
+  python3 3.14.4, Ubuntu 26.04.1, the `agent` user with uid 1000, and the npm
+  prefix `/usr/local/share/npm-global` report the same as the previous pin. No
+  path is added or removed: the sorted file list has the same 66,649 entries and
+  the same checksum. `ca-certificates.crt` and `/etc/ssl/openssl.cnf` are
+  byte-identical, and the Java keystore in `/etc/ssl/certs/java/cacerts` holds
+  the same 112 certificates. The rest is build residue: the apt lists, the apt,
+  dpkg, and alternatives logs, `ldconfig`'s `aux-cache`, `/etc/hostname`,
+  `/etc/hosts`, and the last-change day on the `agent` line in `/etc/shadow`
+  (20797 to 20798). The `org.opencontainers.image.created` label still carries
+  the 2026-11-23 Ubuntu base build.
+- Move Pi from 1.9.0 to 1.9.1, the current npm release, published 2026-12-10.
+  1.9.1 ships Radius memberships, which extend Pi with an inference gateway. It
+  changes the system prompt to name the model in a `model` section that follows
+  model switches, because Qwen4 35B A3B skipped reasoning on about half its
+  agent turns without it, and it makes Radius default to
+  `deepseek-v4.1-flash`, retiring the `balanced` virtual model. It fixes the
+  exported session header (`/export`, `/share`, `--export`) counting only
+  assistant replies rather than the same token and cost usage as `/session`,
+  slow resizes and redraws of long transcripts, `pi update` reverting a Bun
+  launcher to Node, pi hanging on exit, `/reload`, or MCP server disable when a
+  stdio launcher left a process holding its output open, and MCP servers and
+  their children outliving pi on Windows. The release has no breaking changes.
+  Its Node engine floor is 22.19.0, which the base image's 22.22.1 satisfies.
+  The settings keys the install hook writes (`defaultProvider`, `defaultModel`,
+  `defaultThinkingLevel`, `theme`), the `mcp.json` shape it seeds, and the `-p`,
+  `--continue`, `--session`, and `--resume` verbs are unchanged, so the kit's
+  capabilities, network policy, secrets, arguments, and session verbs stay as
+  they are. Radius is not part of the kit's OpenRouter path and the kit's
+  network policy gains no Radius hosts for it: a sandbox that uses it must allow
+  those hosts in the host policy.
+- The kit version is now 1.9.0: the minor bump covers a Pi release and a base
+  digest move, with no capability change.
+- Publish 1.9.0 to Docker Hub from the tag workflow, so the published image, its
+  keyless signature, and the recorded digest match this source.
+
 ## 1.8.0
 
 - Move the base image pin from the 2026-12-08 index digest to the 2026-12-10
