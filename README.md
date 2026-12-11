@@ -21,7 +21,7 @@ declares what the sandbox needs:
 
 The image starts from `docker.io/sbx/shell-image:latest`, pinned to its
 multi-arch digest
-`sha256:c393bfac0c4997ceb97f7457bc3b77ff96a6e05e05f986d31b0ed795bdbe79a4`.
+`sha256:c36e40194d01b9f806fe334379cb639f369eee23ee9d9563a85dca01ca4fc71b`.
 That image provides Ubuntu 26.04, Node 22.22.1, git, `rg`, `jq`, `gh`,
 python3, and the `agent` user with uid 1000. The kit adds `fd` and installs
 `@earendil-works/pi-coding-agent` under `/usr/local/share/npm-global`. `pi` is
@@ -63,7 +63,7 @@ enables signature verification, and changes nothing about the sandbox.
 | Source | Reference | Requirement |
 | --- | --- | --- |
 | Local directory | `./pi-agent` | None beyond the build requirements |
-| GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.8.0` | The publisher must be in `kit.allowedSources` |
+| GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.9.0` | The publisher must be in `kit.allowedSources` |
 | Published image | `docker.io/odonnellanthony/pi-agent@sha256:2aa3fdee78ba1a4094894733d8cf52386d763650c903dadebd7ff686d624adc1` | Optional. See [Publishing an image](#publishing-an-image-optional) |
 
 That digest is 1.8.0. A release publishes its image after the tag is pushed, so
@@ -83,7 +83,7 @@ so arguments are targeted as `pi-agent-kit.model`, while the published image
 uses `pi-agent.model`.
 
 ```console
-sbx run --name pi-kit "git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.8.0"
+sbx run --name pi-kit "git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.9.0"
 ```
 
 Run a prompt with stdin closed:
@@ -152,7 +152,7 @@ The kit takes three arguments.
 | --- | --- | --- |
 | `model` | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter model ID |
 | `thinking` | `high` | `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
-| `version` | `1.9.0` | Pi release, applied as a build argument |
+| `version` | `1.9.1` | Pi release, applied as a build argument |
 
 Pass them with `--kit-arg name=value`, or `--kit-arg kit.name=value` when several
 kits are composed. Arguments are fixed at creation. Create a new named sandbox
@@ -459,7 +459,7 @@ signing secret is used for signing: the OIDC token comes from the runner.
 Republish an existing tag by dispatching the workflow at that tag:
 
 ```console
-gh workflow run publish.yml --ref v1.8.0
+gh workflow run publish.yml --ref v1.9.0
 ```
 
 Signing is keyless, and the certificate identity is the workflow file at the
