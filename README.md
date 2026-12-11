@@ -64,9 +64,9 @@ enables signature verification, and changes nothing about the sandbox.
 | --- | --- | --- |
 | Local directory | `./pi-agent` | None beyond the build requirements |
 | GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.9.0` | The publisher must be in `kit.allowedSources` |
-| Published image | `docker.io/odonnellanthony/pi-agent@sha256:2aa3fdee78ba1a4094894733d8cf52386d763650c903dadebd7ff686d624adc1` | Optional. See [Publishing an image](#publishing-an-image-optional) |
+| Published image | `docker.io/odonnellanthony/pi-agent@sha256:1aa2ac1674af27b34363acd008e2060b3b76be6199a000f9f9cf583faf4261af` | Optional. See [Publishing an image](#publishing-an-image-optional) |
 
-That digest is 1.8.0. A release publishes its image after the tag is pushed, so
+That digest is 1.9.0. A release publishes its image after the tag is pushed, so
 the digest for each version is recorded in
 [Publishing an image](#publishing-an-image-optional).
 
@@ -471,6 +471,7 @@ Published versions:
 
 | Version | Digest |
 | --- | --- |
+| 1.9.0 | `sha256:1aa2ac1674af27b34363acd008e2060b3b76be6199a000f9f9cf583faf4261af` |
 | 1.8.0 | `sha256:2aa3fdee78ba1a4094894733d8cf52386d763650c903dadebd7ff686d624adc1` |
 | 1.7.2 | `sha256:f2ac13cd210563a7214b53567eab982a19ee468e78d1a467397bf59f046bd586` |
 | 1.7.1 | `sha256:0b2ec2dbed10513e9e2a911971c1624b36ae6ca482fac17128c6627ef717e289` |
@@ -490,11 +491,11 @@ Published versions:
 Verify before running, using the digest rather than the tag:
 
 ```console
-sbx kit verify docker.io/odonnellanthony/pi-agent@sha256:2aa3fdee78ba1a4094894733d8cf52386d763650c903dadebd7ff686d624adc1 \
+sbx kit verify docker.io/odonnellanthony/pi-agent@sha256:1aa2ac1674af27b34363acd008e2060b3b76be6199a000f9f9cf583faf4261af \
   --certificate-identity \
-    "https://github.com/odonnell-anthony/pi-agent-kit/.github/workflows/publish.yml@refs/tags/v1.8.0" \
+    "https://github.com/odonnell-anthony/pi-agent-kit/.github/workflows/publish.yml@refs/tags/v1.9.0" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
-sbx run --name pi-kit docker.io/odonnellanthony/pi-agent@sha256:2aa3fdee78ba1a4094894733d8cf52386d763650c903dadebd7ff686d624adc1
+sbx run --name pi-kit docker.io/odonnellanthony/pi-agent@sha256:1aa2ac1674af27b34363acd008e2060b3b76be6199a000f9f9cf583faf4261af
 ```
 
 The identity changes with each release, because it names the tag. The issuer
