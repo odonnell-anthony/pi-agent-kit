@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.10.0
+
+- Move the base image pin from the 2026-12-11 index digest to the 2026-12-14
+  index digest. This is a nightly rebuild of the same base recipe with security
+  updates. Fourteen of the 618 installed packages change version. The GNU C
+  Compiler 16 runtime moves from 16-20260322-1ubuntu1 to 16-20260322-1ubuntu1.1
+  in thirteen packages: `gcc-16-base`, `libasan8`, `libatomic1`, `libcc1-0`,
+  `libgcc-s1`, `libgomp1`, `libhwasan0`, `libitm1`, `liblsan0`,
+  `libquadmath0`, `libstdc++6`, `libtsan2`, and `libubsan1`. That update fixes
+  CVE-2026-102010, a use-after-free in the pbds binary heap (upstream PR127656).
+  `gh` moves from 2.106.1 to 2.107.0: `gh repo create`,
+  `gh extension create`, and `gh pr create` accept `--hash-algorithm`
+  for SHA-256 repositories, `gh pr review` accepts `--attach` for images and
+  videos, and `gh auth` checks credential storage before refreshing a token.
+  Node 22.22.1, npm 9.2.0, git 2.53.0, `rg` 15.1.0, `jq --version` 1.8.1,
+  python3 3.14.4, Ubuntu 26.04.1, the `agent` user with uid 1000, and the npm
+  prefix `/usr/local/share/npm-global` report the same as the previous pin. No
+  path is added or removed: the sorted file list has the same 66,649 entries and
+  the same checksum. `/etc/ssl/certs/java/cacerts` holds the same 112
+  certificates, regenerated on 2026-12-14. The rest is build residue:
+  `/etc/hostname`, `/etc/hosts`, the apt lists, and the apt, dpkg, and
+  alternatives logs. The `org.opencontainers.image.created` label still carries
+  the 2026-11-23 Ubuntu base build.
+- Move Pi from 1.9.1 to 1.10.0. Pi gains GPT-6.3 Astra on the `openai` and
+  `openai-codex` providers, thinking levels read from a llama.cpp chat template,
+  and faster regular-mode rendering of long transcripts: a frame of 50,000
+  lines takes about 8 ms instead of 57 ms and holds about 40 MB less. Codemode
+  scripts no longer wait for MCP servers they might reach, and a namespace whose
+  tools are still coming is declared with `pi.registerPendingNamespace()`. That
+  is a breaking change to the `codemode` tool's `reachesTools`, which now
+  returns no tools for a pending namespace; the kit declares no codemode tools
+  or extensions, so nothing in the kit is affected. The Pi to Radius intro no
+  longer plays on startup. The kit's own configuration is unchanged: the
+  `deepseek/deepseek-v4.1-flash-1017` default model and all seven thinking
+  levels are still present, and Pi's `node >=22.19.0` engine requirement is met
+  by the base image's Node 22.22.1.
+
 ## 1.9.0
 
 - Move the base image pin from the 2026-12-10 index digest to the 2026-12-11
