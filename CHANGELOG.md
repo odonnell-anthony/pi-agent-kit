@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.10.1
+
+- Move the base image pin from the 2026-12-14 index digest to the 2026-12-15
+  index digest. This is a nightly rebuild of the same base recipe with security
+  updates. Nine of the 618 installed packages change version. The GNU binutils
+  suite moves from 2.46-3ubuntu2.1 to 2.46-3ubuntu2.2 in eight packages:
+  `binutils`, `binutils-common`, `binutils-x86-64-linux-gnu`, `libbinutils`,
+  `libctf0`, `libctf-nobfd0`, `libgprofng0`, and `libsframe3`. That update
+  fixes CVE-2026-140038, a local file overwrite in `gprofng`, which now creates
+  its temporary directory with `mkdtemp` and fails if creation fails. `sudo`
+  moves from 1.9.17p2-1ubuntu3.2 to 1.9.17p2-1ubuntu3.3, which fixes
+  CVE-2026-150135 (NULL pointer dereference in `sudo_logsrvd` after
+  `AlertMessage`, from `closure->evlog` in `store_alert_local()`) and
+  CVE-2026-149763 (NULL pointer dereference in `sudo_logsrvd` on log restart
+  with `log_exit` enabled). Node 22.22.1, npm 9.2.0, `gh` 2.107.0, git 2.53.0,
+  `rg` 15.1.0, `jq --version` 1.8.1, python3 3.14.4, Ubuntu 26.04.1, the
+  `agent` user with uid 1000, and the npm prefix `/usr/local/share/npm-global`
+  report the same as the previous pin. No path is added or removed: the sorted
+  file list has the same 66,650 entries and the same checksum. Inside those
+  paths, `/etc/ssl/certs/java/cacerts` is regenerated on 2026-12-15 and holds
+  the same 112 certificates. The rest is build residue: `/etc/hostname`,
+  `/etc/hosts`, the apt lists, and the apt, dpkg, and alternatives logs. The
+  `org.opencontainers.image.created` label still carries the 2026-11-23 Ubuntu
+  base build.
+- Pi stays at 1.10.0, and the kit's capabilities, network policy, credentials,
+  arguments, and session verbs are unchanged.
+
 ## 1.10.0
 
 - Move the base image pin from the 2026-12-11 index digest to the 2026-12-14
