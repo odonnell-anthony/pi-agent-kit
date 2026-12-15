@@ -1,6 +1,6 @@
 # Pinned to the multi-arch index digest of sbx/shell-image:latest for
 # reproducibility. Update deliberately when moving to a new base image.
-FROM docker.io/sbx/shell-image:latest@sha256:5fa1ca4b5bfef64cb4abe0b3629a79003da4e69d66f2f585c55483cb6de37ada
+FROM docker.io/sbx/shell-image:latest@sha256:1d406445dd2eaa95dd0147086305e50189570c935c2f324426a9c7a2f693b324
 
 ARG PI_VERSION=1.10.0
 
