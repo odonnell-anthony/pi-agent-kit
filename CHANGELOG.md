@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.10.2
+
+- Move the base image pin from the 2026-12-15 index digest to the 2026-12-16
+  index digest. This is a nightly rebuild of the same base recipe with security
+  updates. Eight of the 618 installed packages change version. The dpkg suite
+  moves from 1.23.7ubuntu1 to 1.23.7ubuntu1.1 in three packages: `dpkg`,
+  `dpkg-dev`, and `libdpkg-perl`. That update fixes CVE-2026-91094, a directory
+  traversal through `.pc` symlinks in a Debian source tarball: the V2 source
+  package code now applies the `.pc` exclusion when extracting the Debian
+  tarball, and the V3 quilt code erases `.pc` before applying patches on
+  unpack. The Perl suite moves from 5.40.1-7ubuntu0.5 to 5.40.1-7ubuntu0.6 in
+  four packages: `perl`, `perl-base`, `perl-modules-5.40`, and `libperl5.40`.
+  That update fixes CVE-2025-15649 (an out-of-range DOS timestamp in
+  `IO::Uncompress::Unzip` makes `Time::Local::timelocal` die instead of
+  returning undef), CVE-2026-40558 (input validation that trusted the IP
+  address in a 227 reply rather than the control-connection peer address), and
+  CVE-2026-148636 (quadratic substitution regex in `CPAN::Meta::YAML`).
+  `patch` moves from 2.8-2ubuntu0.26.04.1 to 2.8-2ubuntu0.26.04.2, which fixes
+  CVE-2026-115207, creation of files outside the working directory. Node
+  22.22.1, npm 9.2.0, `gh` 2.107.0, git 2.53.0, `rg` 15.1.0, `jq --version`
+  1.8.1, python3 3.14.4, Ubuntu 26.04.1, the `agent` user with uid 1000, and
+  the npm prefix `/usr/local/share/npm-global` report the same as the previous
+  pin. No path is added or removed: the sorted file list has the same 66,649
+  entries and the same checksum. Inside those paths,
+  `/etc/ssl/certs/java/cacerts` is regenerated on 2026-12-16 and holds the same
+  112 certificates. The rest is build residue: `/etc/hostname`, `/etc/hosts`,
+  the apt lists, and the apt, dpkg, and alternatives logs. The
+  `org.opencontainers.image.created` label still carries the 2026-11-23 Ubuntu
+  base build.
+- Pi stays at 1.10.0, and the kit's capabilities, network policy, credentials,
+  arguments, and session verbs are unchanged.
+
 ## 1.10.1
 
 - Move the base image pin from the 2026-12-14 index digest to the 2026-12-15
