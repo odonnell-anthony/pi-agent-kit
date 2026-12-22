@@ -41,11 +41,11 @@ run 'test -s /home/agent/.pi/agent/mcp.json'
 run 'grep -q mcp-gateway.docker.internal /home/agent/.pi/agent/mcp.json'
 mcp="$(run 'timeout 60 pi mcp list')"
 printf '%s\n' "$mcp"
-printf '%s' "$mcp" | grep -q "connected"
+grep -q "connected" <<<"$mcp"
 
 echo "== prompt =="
 out="$(run "pi-headless -p \"$PROMPT\"")"
 printf '%s\n' "$out"
-printf '%s' "$out" | grep -q "$EXPECT"
+grep -q "$EXPECT" <<<"$out"
 
 echo "== smoke test passed =="
