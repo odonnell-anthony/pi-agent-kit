@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.11.0
+
+- Move Pi from 1.10.0 to 1.11.0, the current npm release, published
+  2026-12-21. 1.11.0 adds decision and image models to `models.json`
+  (`classifier` and `image` types, with `classifierModelOverrides` and
+  `imageModelOverrides`), Claude Opus 5.6 and Claude Sonnet 5.6 on the
+  `anthropic` provider, Gemini Helium as the Google AI Ultra default, Radius
+  default-model selection and a billing indicator in the footer, `@` file
+  completion that inserts plain paths, clickable Markdown file links with
+  `markdown.showLinkUrls`, and faster long transcripts and prompts (a
+  1,000-line prompt takes 0.5 ms instead of 365 ms for Up). It fixes file tools
+  dropping a leading `@` or converting Unicode spaces in paths, thinking-level
+  selectors showing token budgets, OAuth logins lost when Pi exits during a
+  token refresh, and catalogue refresh bugs. The Node engine floor stays at
+  `>=22.19.0`, which the base image's Node 22.22.1 satisfies. The settings keys
+  the install hook writes (`defaultProvider`, `defaultModel`,
+  `defaultThinkingLevel`, `theme`), the `mcp.json` shape it seeds, and the `-p`,
+  `--continue`, `--session`, and `--resume` verbs are unchanged. The kit's
+  default model `deepseek/deepseek-v4.1-flash-1017` and all seven thinking
+  levels remain available.
+- The base image pin stays at the 2026-12-16 index digest, and the kit's
+  capabilities, network policy, credentials, arguments, and session verbs are
+  unchanged.
+- The kit version is now 1.11.0: the minor bump covers a Pi release, with no
+  capability change.
+
 ## 1.10.2
 
 - Move the base image pin from the 2026-12-15 index digest to the 2026-12-16
