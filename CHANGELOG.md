@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.12.0
+
+- Move Pi from 1.11.0 to 1.12.0, the current npm release, published
+  2026-12-25. 1.12.0 updates `semver` to 7.8.6 to fix a moderate ReDoS in
+  version range parsing (GHSA-rfgr-cjwv-66j6), fixes the `bash` tool's timeout
+  message for a shell that had already exited counting the shell's run time
+  from after the setup that follows `spawn()` instead of from when `spawn()`
+  returned, changes the Radius MCP install description, and changes the Google
+  AI Ultra plan's expired sign-in and sign-in errors to say "Please sign in
+  again" instead of "Run /login to sign in again". The Node engine floor stays
+  at `>=22.19.0`, which the base image's Node 22.22.1 satisfies. The settings
+  keys the install hook writes (`defaultProvider`, `defaultModel`,
+  `defaultThinkingLevel`, `theme`), the `mcp.json` shape it seeds, and the `-p`,
+  `--continue`, `--session`, and `--resume` verbs are unchanged. The kit's
+  default model `deepseek/deepseek-v4.1-flash-1017` and all seven thinking
+  levels remain available.
+- The base image pin stays at the 2026-12-16 index digest, and the kit's
+  capabilities, network policy, credentials, arguments, and session verbs are
+  unchanged.
+- The kit version is now 1.12.0: the minor bump covers a Pi release, with no
+  capability change.
+
 ## 1.11.0
 
 - Move Pi from 1.10.0 to 1.11.0, the current npm release, published
