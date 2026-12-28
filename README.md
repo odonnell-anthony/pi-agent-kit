@@ -63,7 +63,7 @@ enables signature verification, and changes nothing about the sandbox.
 | Source | Reference | Requirement |
 | --- | --- | --- |
 | Local directory | `./pi-agent` | None beyond the build requirements |
-| GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.11.0` | The publisher must be in `kit.allowedSources` |
+| GitHub | `git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.12.0` | The publisher must be in `kit.allowedSources` |
 | Published image | `docker.io/odonnellanthony/pi-agent@sha256:de52eb39e30ea8a248f0090532b0254386e6caae46c7ae1de0f2192c85618cb3` | Optional. See [Publishing an image](#publishing-an-image-optional) |
 
 That digest is 1.11.0. A release publishes its image after the tag is pushed, so
@@ -83,7 +83,7 @@ so arguments are targeted as `pi-agent-kit.model`, while the published image
 uses `pi-agent.model`.
 
 ```console
-sbx run --name pi-kit "git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.11.0"
+sbx run --name pi-kit "git+https://github.com/odonnell-anthony/pi-agent-kit.git#ref=v1.12.0"
 ```
 
 Run a prompt with stdin closed:
@@ -152,7 +152,7 @@ The kit takes three arguments.
 | --- | --- | --- |
 | `model` | `deepseek/deepseek-v4.1-flash-1017` | OpenRouter model ID |
 | `thinking` | `high` | `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
-| `version` | `1.11.0` | Pi release, applied as a build argument |
+| `version` | `1.12.0` | Pi release, applied as a build argument |
 
 Pass them with `--kit-arg name=value`, or `--kit-arg kit.name=value` when several
 kits are composed. Arguments are fixed at creation. Create a new named sandbox
@@ -459,7 +459,7 @@ signing secret is used for signing: the OIDC token comes from the runner.
 Republish an existing tag by dispatching the workflow at that tag:
 
 ```console
-gh workflow run publish.yml --ref v1.11.0
+gh workflow run publish.yml --ref v1.12.0
 ```
 
 Signing is keyless, and the certificate identity is the workflow file at the
